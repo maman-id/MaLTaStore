@@ -478,23 +478,29 @@
     // ----- Kirim pesanan ke WhatsApp -----
     // sudahSetuju = true kalau orang barusan menyetujui popup (ikut ditulis di chat)
     function kirimKeWhatsApp(p, sudahSetuju) {
+        function tebal(teks) {
+      return "_*" + teks + "*_";
+    }
     const nomor = document.getElementById("nomor").value.replace(/\D/g, "");
 // di dalam daftar baris, tambah:  "Nomor tujuan: " + nomor
             if (p.nama === "Cek Promo Kartu-ku") {
         const pesan = [
-          "Halo, saya mau cek promo kartu " + operatorDipilih + " saya.",
-          "Nomor: " + nomor,
+          "Halo, saya mau cek promo kartu " + tebal(operatorDipilih) + " 😁", 
+          "",
+          "Nomor: " + tebal(nomor),
           "Tolong info promo yang tersedia ya."
         ].join("\n");
         window.location.href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
         return;
       }
       const baris = [
-        "Halo, saya mau pesan paket:",
-        "Operator: " + operatorDipilih,
-        "Jenis: " + jenisDipilih,
-        "Paket: " + p.nama + (p.hari ? " (" + p.hari + " hari)" : ""),
-        "Harga: " + teksHarga(p)
+        "Halo, saya mau pesan paket 😁", 
+        "",
+        "Operator: " + tebal(operatorDipilih),
+        "Jenis: " + tebal(jenisDipilih),
+        "Paket: " + tebal(p.nama + (p.hari ? " (" + p.hari + " hari)" : "")),
+        "Harga: " + tebal(teksHarga(p)),
+        "Nomor tujuan: " + tebal(nomor)
       ];
       if (sudahSetuju) {
         baris.push(" ", "Saya sudah membaca dan setuju: paket ini belum pernah terjual, jika kuota yang masuk lebih sedikit bisa refund sesuai kesepakatan.");
