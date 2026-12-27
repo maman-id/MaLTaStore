@@ -247,7 +247,7 @@
   </dialog>
 
   <script>
-    const NOMOR_WA = "628";
+    const NOMOR_WA = "6289518773349";
 
     // Pemberitahuan di atas tabel. Ganti kalimatnya di sini kalau mau.
     const PERINGATAN = "Baca keterangan, catatan, syarat, dan masa aktif paketnya dulu ya sebelum membeli :)";
@@ -308,13 +308,22 @@
         ]}
       },
       
-      "Telkomsel": {
-         "Alll Jaringan": { syarat: ["—"], catatan: ["Tidak menambah masa aktif kartu", "Tidak bisa untuk nomor By.U"], paket:
-          [[1,13000],[3,28000],[6,40000],[8,44000],[10,49000],[15,58000],
-           [20,72000],[25,80000],[30,92000],[45,115000],[60,125000],[100,205000]]
-          .map(([gb, harga]) => ({ nama: gb + "GB All Jaringan", hari: 28, harga: harga, ket: ["• " + gb + "GB All Jaringan"] }))
-        },
-        "Cek Promo Kartu-ku": { tanpaMasa: true, syarat: ["—"], catatan: ["—"], paket: [
+            "Telkomsel": {
+        "Semua Jaringan": { syarat: ["—"], catatan: ["Berlaku di semua jaringan.", "Tidak menambah masa aktif kartu.", "Tidak bisa untuk nomor By.U."], paket: [
+          { nama: "1GB", hari: 28, harga: 13000, ket: ["• 1GB di 3G/4G/5G"] },
+          { nama: "3GB", hari: 28, harga: 28000, ket: ["• 3GB di 3G/4G/5G"] },
+          { nama: "6GB", hari: 28, harga: 40000, ket: ["• 6GB di 3G/4G/5G"] },
+          { nama: "8GB", hari: 28, harga: 44000, ket: ["• 8GB di 3G/4G/5G"] },
+          { nama: "10GB", hari: 28, harga: 49000, ket: ["• 10GB di 3G/4G/5G"] },
+          { nama: "15GB", hari: 28, harga: 58000, ket: ["• 15GB di 3G/4G/5G"] },
+          { nama: "20GB", hari: 28, harga: 72000, ket: ["• 20GB di 3G/4G/5G"] },
+          { nama: "25GB", hari: 28, harga: 80000, ket: ["• 25GB di 3G/4G/5G"] },
+          { nama: "30GB", hari: 28, harga: 92000, ket: ["• 30GB di 3G/4G/5G"] },
+          { nama: "45GB", hari: 28, harga: 115000, ket: ["• 45GB di 3G/4G/5G"] },
+          { nama: "60GB", hari: 28, harga: 125000, ket: ["• 60GB di 3G/4G/5G"] },
+          { nama: "100GB", hari: 28, harga: 205000, ket: ["• 100GB di 3G/4G/5G"] }
+        ]},
+        "Cek Promo Kartu-ku": { tanpaMasa: true, syarat: ["Kirimkan nomor anda yang mau di-cek promo-nya ke WhatsApp admin."], catatan: ["Untuk men-cek promo personal di kartu anda.", "Biasanya promo yang tersedia bergantung pada umur kartu, zona, dll."], paket: [
           { nama: "Cek Promo Kartu-ku", harga: 0, ket: ["• Cek promo yang tersedia di nomor kamu"] }
         ]}
       },
@@ -334,7 +343,7 @@
           ketKiri: true, syarat: ["—"], catatan: [
             "Semua kuota utama: berlaku 24 jam, semua jaringan dan aplikasi, tanpa pembagian kuota malam.",
             "Untuk semua umur kartu XL prabayar.",
-            "Tidak menambah masa aktif kartu SIM, kecuali jika masa aktif kartu SIM anda kurang dari 28 hari.",
+            "Tidak menambah masa aktif kartu SIM, kecuali jika masa aktif kartu SIM and anda ng dari 28 hari.",
             "Kuota lama bisa ditumpuk kalau paket baru harganya sama atau lebih mahal. Kalau lebih murah, sisa kuota lama akan hangus."
           ],
           paket: [
@@ -375,7 +384,7 @@
            },
 
         "X-tra Kuota": {
-          ketKiri: true, syarat: ["Harus memiliki kuota utama yang masih aktif."], catatan: ["Pastikan anda memiliki kuota utama terlebih dahulu."],
+          ketKiri: true, syarat: ["Harus memiliki kuota utama yang masih aktif."], catatan: ["Pastikan and anda liki kuota utama terlebih dahulu."],
           paket: [
             { nama: "XL Xtra Kuota 30GB", hari: 30, harga: 14000,
               ket: ["• 15GB (Pukul 02.00-07.00 WITA)",
