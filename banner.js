@@ -1,6 +1,6 @@
 // Pengumuman di atas semua halaman. Cukup ganti teks di bawah ini.
 // Kosongin ("") kalau lagi nggak ada info.
-const PENGUMUMAN = "";
+const PENGUMUMAN = "Admin online jam 10.00 — 22.00 WITA";
 
 (function () {
   if (!PENGUMUMAN.trim()) return;
