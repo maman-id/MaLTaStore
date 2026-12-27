@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top Up Game - MaLTa</title>
+  <meta name="description" content="Top up game. Pilih game dan nominal, lalu pesan lewat WhatsApp.">
+  <meta name="theme-color" content="#1f5eff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Top Up Game - MaLTa">
+  <meta property="og:description" content="Top up game. Pilih game dan nominal, lalu pesan lewat WhatsApp.">
+
+  <style>
+    /* Warna tema: terang (bawaan) dan gelap (otomatis ikut pengaturan HP) */
+    :root {
+      color-scheme: light dark;
+      --latar: #f2f5f9;
+      --teks: #13203a;
+      --kartu: white;
+      --garis: #d9e0ea;
+      --abu: #5b6780;
+      --pilih-bg: #e8efff;
+      --hover: #f5f8ff;
+      --info: #eef3ff;
+      --belum-bg: #fff4e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --latar: #0f1626;
+        --teks: #e6ebf5;
+        --kartu: #172036;
+        --garis: #2a3550;
+        --abu: #9aa7c0;
+        --pilih-bg: #1e2f5c;
+        --hover: #1c2742;
+        --info: #172545;
+        --belum-bg: #3a2c0f;
+      }
+    }
+
+  html { font-size: 50%; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--latar);
+      color: var(--teks);
+      margin: 0;
+      padding: 20px 14px;
+    }
+    .isi { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 16px; }
+    label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+
+    input {
+      width: 100%;
+      font-size: 1rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+      background: var(--kartu);
+      color: var(--teks);
+    }
+
+    .grup {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .grup button {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      background: var(--kartu);
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    /* var(--warna) diisi lewat JavaScript saat pilihan diketuk */
+    .grup button.dipilih {
+      border-color: var(--warna, #1f5eff);
+      background: color-mix(in srgb, var(--warna, #1f5eff) 12%, var(--kartu));
+    }
+    .grup .harga {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--abu);
+    }
+    /* Tulisan petunjuk sebelum user milih game */
+    .petunjuk { grid-column: 1 / -1; color: var(--abu); }
+
+    .kirim {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px;
+      border-radius: 8px;
+      background: #1f5eff;
+      color: white;
+    }
+    .balik { display: inline-block; margin-top: 16px; color: var(--abu); }
+    /* Hak cipta di tengah bawah */
+    .hak-cipta { max-width: 560px; margin: 24px auto 0; text-align: center; font-size: 0.5rem; color: var(--abu); }
+  </style>
+</head>
+
+<body>
+  <div class="isi">
+    <h1>Top Up Game</h1>
+
+    <label>Pilih Game</label>
+    <div class="grup" id="wadah-game"></div>
+
+    <label for="idpemain">ID Pemain</label>
+    <input id="idpemain" placeholder="Contoh: 12345678 (1234)">
+
+    <label>Pilih Jumlah</label>
+    <div class="grup" id="wadah-paket"></div>
+
+    <a class="kirim" id="kirim" href="#">Pesan lewat WhatsApp</a>
+    <a class="balik" href="index.html">Kembali</a>
+  </div>
+
+  <script>
+    const NOMOR_WA = "6281234567890";
+
+    // BARU: data bertingkat. Setiap game punya satuan dan daftar paketnya sendiri.
+    // Angka di bawah cuma contoh. Ganti dengan harga jual lu.
+    const GAME = {
+      "Mobile Legends": { satuan: "Diamond", paket: [
+        { jumlah: 86,  harga: 22000 },
+        { jumlah: 172, harga: 44000 },
+        { jumlah: 344, harga: 88000 }
+      ]},
+      "Free Fire": { satuan: "Diamond", paket: [
+        { jumlah: 70,  harga: 10000 },
+        { jumlah: 140, harga: 20000 },
+        { jumlah: 355, harga: 50000 }
+      ]},
+      "PUBG Mobile": { satuan: "UC", paket: [
+        { jumlah: 60,  harga: 15000 },
+        { jumlah: 325, harga: 75000 },
+        { jumlah: 660, harga: 150000 }
+      ]}
+    };
+
+    // Warna tiap game (perkiraan, bebas lu ganti kodenya)
+    const WARNA = {
+      "Mobile Legends": "#1d4ed8",
+      "Free Fire":      "#f97316",
+      "PUBG Mobile":    "#ca8a04"
+    };
+
+    function rupiah(angka) {
+      return "Rp" + angka.toLocaleString("id-ID");
+    }
+
+    let gameDipilih = null;
+    let paketDipilih = null;
+
+    const wadahGame = document.getElementById("wadah-game");
+    const wadahPaket = document.getElementById("wadah-paket");
+
+    // Sama seperti di halaman e-wallet, tapi sekarang wadah dikosongkan dulu
+    // (wadah.innerHTML = "") supaya tombol lama hilang sebelum tombol baru dibuat.
+    function buatTombol(wadah, daftar, isi, saatDipilih) {
+      wadah.innerHTML = "";
+      daftar.forEach(function (item) {
+        const tombol = document.createElement("button");
+        tombol.innerHTML = isi(item);
+        tombol.onclick = function () {
+          saatDipilih(item);
+          wadah.querySelectorAll("button").forEach(b => b.classList.remove("dipilih"));
+          tombol.classList.add("dipilih");
+        };
+        wadah.appendChild(tombol);
+      });
+    }
+
+    function tampilkanPetunjuk() {
+      wadahPaket.innerHTML = '<div class="petunjuk">Pilih game dulu.</div>';
+    }
+
+    // Tombol game. Saat game diketuk, daftar paket di bawahnya DIGANTI.
+    buatTombol(wadahGame, Object.keys(GAME), nama => nama, function (nama) {
+      gameDipilih = nama;
+      // Simpan warna ke variabel CSS --warna (dipakai garis tombol yang dipilih)
+      document.documentElement.style.setProperty("--warna", WARNA[nama] || "#1f5eff");
+      paketDipilih = null;   // pilihan lama dihapus karena game-nya berganti
+
+      const data = GAME[nama];
+      buatTombol(
+        wadahPaket,
+        data.paket,
+        p => p.jumlah + " " + data.satuan + '<span class="harga">Bayar ' + rupiah(p.harga) + '</span>',
+        p => { paketDipilih = p; }
+      );
+    });
+
+    // Garis warna di sisi kiri tiap tombol game
+    document.querySelectorAll("#wadah-game button").forEach(function (tombol) {
+      tombol.style.borderLeft = "6px solid " + (WARNA[tombol.textContent] || "#1f5eff");
+    });
+
+    tampilkanPetunjuk();
+
+    document.getElementById("kirim").onclick = function (e) {
+      const idPemain = document.getElementById("idpemain").value.trim();
+
+      if (gameDipilih === null || idPemain === "" || paketDipilih === null) {
+        e.preventDefault();
+        alert("Pilih game, isi ID pemain, dan pilih jumlah dulu ya.");
+        return;
+      }
+
+      const satuan = GAME[gameDipilih].satuan;
+      const pesan = "Halo, saya mau top up " + gameDipilih + " " +
+                    paketDipilih.jumlah + " " + satuan +
+                    " (" + rupiah(paketDipilih.harga) + "), ID: " + idPemain;
+      this.href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+    };
+  </script>
+  <footer class="hak-cipta">&copy; 2026 MaLTa</footer>
+</body>
+</html>

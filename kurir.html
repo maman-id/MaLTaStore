@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animasi MaLTa</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap');
+html,body{margin:0;overflow:hidden;background:transparent}
+svg{display:block;width:100%;height:100vh;font-family:system-ui,sans-serif;font-weight:700}
+svg{--banner:#1f5eff;--tulis:#fff;--baju:#17204a;--ban:#17204a;--velg:#fff;--jalan:#8a93ad}
+@media (prefers-color-scheme:dark){svg{--banner:#ffd84d;--tulis:#17204a;--baju:#5ee0ff;--ban:#c9d4f5;--velg:#17204a;--jalan:#6f7da8}}
+.lambai{animation:l .4s ease-in-out infinite alternate;transform-origin:244px 54px}
+@keyframes l{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.jalan{animation:j 10s linear infinite}
+@keyframes j{from{transform:translateX(-300px)}to{transform:translateX(400px)}}
+.roda{animation:p .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes p{to{transform:rotate(360deg)}}
+svg text{font-family:'Fredoka',sans-serif!important;font-weight:600}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 390 110">
+<path d="M0 100H390" style="stroke:var(--jalan)" stroke-width="3" stroke-dasharray="14 10"/>
+<g class="jalan">
+<rect x="0" y="35" width="200" height="40" rx="8" style="fill:var(--banner)"/>
+<text x="100" y="60" text-anchor="middle" font-size="13" style="fill:var(--tulis)">HALO, MAU ISI APA?</text>
+<path d="M200 55L232 70" style="stroke:var(--jalan)" stroke-width="2"/>
+<path d="M232 76h40l10-14h8l6 22h-64z" fill="#e8433f"/>
+<rect x="222" y="54" width="24" height="22" rx="3" fill="#f5b700"/>
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--baju)">
+<path d="M258 74L262 52" stroke-width="9"/>
+<path d="M262 57L272 66L284 60"/>
+<path d="M261 57L244 54"/>
+<path class="lambai" d="M244 54L240 36"/>
+</g>
+<path d="M290 70L284 59h7" fill="none" stroke-width="3" style="stroke:var(--jalan)"/>
+<circle cx="284" cy="60" r="4" fill="#ffc9a3"/>
+<g class="lambai"><circle cx="240" cy="35" r="5" fill="#ffc9a3"/></g><circle cx="264" cy="40" r="13" fill="#ffc9a3" stroke="#17204a" stroke-width="3"/><path d="M259 38h1M268 38h1M259 44q5 5 10 0" fill="none" stroke="#17204a" stroke-width="3" stroke-linecap="round"/><g class="roda"><circle cx="240" cy="89" r="10" style="fill:var(--ban)"/><path d="M234 89h12M240 83v12" style="stroke:var(--velg)" stroke-width="2"/></g><g class="roda"><circle cx="290" cy="89" r="10" style="fill:var(--ban)"/><path d="M284 89h12M290 83v12" style="stroke:var(--velg)" stroke-width="2"/></g></g>
+</svg>
+</body>
+</html>

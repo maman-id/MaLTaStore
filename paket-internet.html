@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paket Internet - MaLTa</title>
+  <meta name="description" content="Daftar harga paket internet Axis, XL, Tri, Indosat, Smartfren, dan Telkomsel. Pilih paket, lalu pesan langsung lewat WhatsApp.">
+  <meta name="theme-color" content="#1f5eff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paket Internet - MaLTa">
+  <meta property="og:description" content="Pilih operator dan paket, lalu pesan langsung lewat WhatsApp.">
+  <!-- Gambar preview: aktifkan kalau udah online. Harus alamat lengkap (https://...), bukan nama file doang.
+  <meta property="og:image" content="https://usernamelu.github.io/namarepo/preview.jpg"> -->
+
+  <style>
+    /* Warna tema: terang (bawaan) dan gelap (otomatis ikut pengaturan HP) */
+    :root {
+      color-scheme: light dark;
+      --latar: #f2f5f9;
+      --teks: #13203a;
+      --kartu: white;
+      --garis: #d9e0ea;
+      --abu: #5b6780;
+      --pilih-bg: #e8efff;
+      --hover: #f5f8ff;
+      --info: #eef3ff;
+      --belum-bg: #fff4e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --latar: #0f1626;
+        --teks: #e6ebf5;
+        --kartu: #172036;
+        --garis: #2a3550;
+        --abu: #9aa7c0;
+        --pilih-bg: #1e2f5c;
+        --hover: #1c2742;
+        --info: #172545;
+        --belum-bg: #3a2c0f;
+      }
+      input {
+      width: 100%;
+      font-size: 0.5rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-sizing: border-box;   /* biar lebar input nggak melebihi layar */
+      background: var(--kartu);
+      color: var(--teks);
+    }
+    }
+
+  html { font-size: 100%; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--latar);
+      color: var(--teks);
+      margin: 0;
+      padding: 20px 14px;
+    }
+    .isi { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 0.75rem; margin: 0 0 16px; }
+    label { display: block; font-weight: 700; font-size: 0.5rem; margin-bottom: 6px; }
+
+    .grup {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .grup button {
+      font-size: 0.5rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      background: var(--kartu);
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .grup button.dipilih {
+      border-color: #1f5eff;
+      background: var(--pilih-bg);
+    }
+    .petunjuk { grid-column: 1 / -1; color: var(--abu); }
+
+    /* Tabel daftar paket */
+    .daftar { margin-bottom: 16px; }
+    .gulir { overflow-x: auto; }   /* kalau tabel kelebaran, bisa digeser */
+    table {
+      width: 100%;
+      border-collapse: collapse;   /* garis antar sel menyatu */
+      background: var(--kartu);
+      border: 2px solid var(--garis);
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: center;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--garis);
+      font-size: 0.5rem;
+    }
+    /* var(--warna) diisi lewat JavaScript saat operator dipilih */
+    td.ket-kiri { text-align: left; }
+    th { background: color-mix(in srgb, var(--warna, #1f5eff) 15%, var(--kartu)); }
+    td.harga { font-weight: 700; white-space: nowrap; }   /* nowrap: harga nggak patah baris */
+    .daftar .beli {
+      margin-top: 10px;
+      display: block;
+      text-align: center;
+      position: sticky;      /* nempel di bawah layar selama daftar masih panjang */
+      bottom: 12px;
+      z-index: 5;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .belum {
+      background: var(--belum-bg);
+      border: 1.5px solid #f5b700;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    /* Popup persetujuan (muncul di tengah layar) */
+    dialog {
+      border: none;
+      border-radius: 12px;
+      padding: 18px;
+      width: calc(100% - 32px);
+      max-width: 400px;
+      background: var(--kartu);
+      color: var(--teks);
+      font-family: inherit;
+    }
+    dialog::backdrop { background: rgba(10, 20, 40, 0.55); }   /* layar di belakang jadi gelap */
+    dialog h2 { font-size: 0.8rem; margin: 0 0 8px; }
+    dialog p { font-size: 0.55rem; margin: 0 0 10px; }
+    .setuju { display: flex; gap: 8px; align-items: center; font-size: 0.55rem; margin: 14px 0; }
+    .setuju input { width: auto; margin: 0; padding: 0; }   /* timpa gaya input biasa */
+    .aksi { display: flex; gap: 8px; justify-content: flex-end; }
+    .aksi button {
+      font: inherit; font-weight: 700; font-size: 0.5rem;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      border: 1.5px solid var(--garis); background: var(--kartu); color: var(--teks);
+    }
+    .aksi button.utama { background: var(--warna, #1f5eff); border-color: var(--warna, #1f5eff); color: white; }
+    .aksi button:disabled { opacity: 0.45; cursor: not-allowed; }   /* tombol mati sebelum dicentang */
+
+    /* Urutkan harga */
+    .urut { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .urut label { margin: 0; }
+    .urut select { font: inherit; font-size: 0.5rem; padding: 6px 8px; border: 1.5px solid var(--garis); border-radius: 8px; background: var(--kartu); color: var(--teks); }
+
+    /* Testimoni: tulisan di tengah sel Keterangan, klik -> popup foto */
+    .testi-tengah { text-align: center; }
+    .testi { display: inline-block; margin-top: 4px; font-weight: 700; text-decoration: underline; color: var(--warna, #1f5eff); }
+    #popup-foto img { max-width: 100%; display: block; margin-bottom: 8px; border-radius: 8px; }
+
+    /* Baris paket yang bisa diketuk / dipilih */
+    tr.pilih { cursor: pointer; }
+    tr.pilih:hover td { background: var(--hover); }
+    tr.pilih.dipilih td { background: color-mix(in srgb, var(--warna, #1f5eff) 15%, var(--kartu)); }
+    tr.pilih.dipilih td:first-child { box-shadow: inset 4px 0 0 var(--warna, #1f5eff); }
+    tr.pilih:focus-visible { outline: 2px solid var(--warna, #1f5eff); outline-offset: -2px; }
+
+    .peringatan {
+      background: var(--info);
+      border-left: 4px solid var(--warna, #1f5eff);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.55rem;
+      margin-bottom: 10px;
+    }
+    .syarat-judul { margin: 12px 0 0; font-weight: 700; font-size: 0.5rem; }
+    .syarat { margin: 4px 0 0; padding-left: 18px; font-size: 0.5rem; }
+    .syarat li { margin-bottom: 2px; }
+    .catatan-judul { margin: 12px 0 0; font-weight: 700; font-size: 0.5rem; }
+    .catatan { margin: 4px 0 0; padding-left: 18px; font-size: 0.5rem; }
+    .catatan li { margin-bottom: 2px; }
+    .cara { font-size: 0.5rem; margin-top: 12px; margin-bottom: 16px; }
+    .cara { font-size: 0.5rem; margin-bottom: 16px; }
+    .cara ol { margin: 4px 0 0; padding-left: 20px; }
+    .beli { display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #1f5eff;
+      color: white; }
+    .balik { display: inline-block; color: var(--abu); }
+    .petunjuk, .belum, .balik { font-size: 0.5rem; }
+    .beli { font-size: 0.65rem; }
+    /* Hak cipta di tengah bawah */
+    .tanggal { margin-top: 8px; font-size: 0.45rem; color: var(--abu); }
+    .hak-cipta { max-width: 560px; margin: 24px auto 0; text-align: center; font-size: 0.5rem; color: var(--abu); }
+  </style>
+</head>
+
+<body>
+  <div class="isi">
+    <h1>Paket Internet</h1>
+    
+    <!-- height = tinggi banner, ganti sesuka lu (saran 160-200) -->
+<iframe src="animasi.html" title="Animasi MaLTa"
+ style="display:block;width:calc(100% + 28px);height:175px;margin:12px -14px;border:0;color-scheme:normal"></iframe>
+    <label for="nomor">Nomor Tujuan</label>
+<input id="nomor" type="tel" placeholder="08xxxxxxxxxx">
+
+    <label>Pilih Operator</label>
+    <div class="grup" id="wadah-operator"></div>
+
+    <label>Pilih Jenis Paket</label>
+    <div class="grup" id="wadah-jenis"></div>
+
+    <label>Pilih Masa Aktif</label>
+    <div class="grup" id="wadah-masa"></div>
+
+    <label>Daftar Paket</label>
+    <div class="daftar" id="wadah-daftar"></div>
+    
+    <!-- nonaktif 
+    <iframe src="animasi.html" title="Animasi MaLTa"
+ style="width:100px;height:100px;border:0;display:block;margin:0 auto;color-scheme:normal"></iframe> -->
+
+    <a class="balik" href="faq.html">FAQ</a> &nbsp;|&nbsp; <a class="balik" href="index.html">Kembali</a>
+  </div>
+
+  <!-- Popup persetujuan: cuma muncul untuk paket yang ditandai belumTerkonfirmasi: true -->
+  <dialog id="popup" aria-labelledby="popup-judul">
+    <h2 id="popup-judul">Perhatian Sebelum Memesan</h2>
+    <p>Paket yang dipilih belum pernah terjual sebelumnya, belum ada testimoni, jadi jumlah kuota yang masuk nanti bisa saja tidak sesuai dengan yang tertulis.</p>
+    <p>Jika kuota yang masuk kurang dari yang tertulis di "Nama Paket", hubungi admin untuk refund sesuai kesepakatan di awal.</p>
+    <p>Sebelum pesanan disetujui, terlebih dahulu admin dan pembeli akan melakukan kesepakatan berapa nominal yang akan direfund sesuai kuota yang kurang.</p>
+    <p>Anda bisa melakukan penghitungan mandiri dengan 'Kalkulator Refund' yang sudah kami sediakan menu FAQ yang ada di sudut kiri bawah halaman.</p>
+    <label class="setuju"><input type="checkbox" id="centang"> Saya mengerti dan setuju.</label>
+    <div class="aksi">
+      <button type="button" id="batal">Batal</button>
+      <button type="button" id="lanjut" class="utama" disabled>Lanjut ke WhatsApp</button>
+    </div>
+  </dialog>
+
+  <!-- Popup foto testimoni -->
+  <dialog id="popup-foto">
+    <div id="isi-foto"></div>
+    <div class="aksi"><button type="button" id="tutup-foto">Tutup</button></div>
+  </dialog>
+
+  <script>
+    const NOMOR_WA = "628";
+
+    // Pemberitahuan di atas tabel. Ganti kalimatnya di sini kalau mau.
+    const PERINGATAN = "Baca keterangan, catatan, syarat, dan masa aktif paketnya dulu ya sebelum membeli :)";
+
+    // Tanggal terakhir harga diperbarui. Ganti di sini tiap harga berubah.
+    const TANGGAL_UPDATE = "15 Desember 2026";
+
+    // DATA: tiga tingkat -> operator > jenis paket > daftar paket.
+    //
+    // Satu jenis paket isinya:
+    //   catatan       : daftar catatan yang tampil di bawah tabel (boleh dikosongin: [])
+    //   belumTersedia : isi true kalau jenis ini belum dijual (muncul tulisan "Belum tersedia")
+    //   paket         : daftar paketnya
+    // Satu paket boleh ditambah  belumTerkonfirmasi: true  kalau kuotanya belum pasti.
+    // Paket itu akan memunculkan popup persetujuan saat orang menekan "Pesan lewat WhatsApp".
+    // Satu paket boleh ditambah  testi: ["testi/foto1.jpg", "testi/foto2.jpg"]  untuk foto testimoni.
+    // Di tabel muncul tulisan "Testimoni", fotonya baru tampil kalau diklik.
+    // Harga boleh diisi null kalau belum ada, nanti tampil "Tanya admin".
+    //
+    // Cara nambah:
+    //  - operator baru     : tambah satu blok  "NamaOperator": { ... }
+    //  - jenis paket baru  : tambah satu blok di dalam operator
+    //  - paket baru        : tambah satu { ... } di dalam "paket" jenisnya
+    const OPERATOR = {
+      "Axis": {
+        "Bronet": { syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "Bronet 7GB", hari: 28, harga: 33000, ket: ["• 7GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 10GB", hari: 28, harga: 38000, ket: ["• 10GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 15GB", hari: 28, harga: 49000, ket: ["• 15GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 23GB", hari: 28, harga: 54000, ket: ["• 23GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 30GB", hari: 28, harga: 69000, ket: ["• 30GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 45GB", hari: 28, harga: 84000, ket: ["• 45GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 65GB", hari: 28, harga: 94000, ket: ["• 65GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 100GB", hari: 28, harga: 118000, ket: ["• 100GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 150GB", hari: 28, harga: 142000, ket: ["• 150GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 400GB", hari: 28, harga: 195000, ket: ["• 400GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 500GB", hari: 28, harga: 245000, ket: ["• 500GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 600GB", hari: 28, harga: 290000, ket: ["• 600GB Kuota Utama di 3G/4G/5G"] },
+          { nama: "Bronet 2GB", hari: 60, harga: 32000, ket: ["—"] },
+          { nama: "Bronet 3GB", hari: 60, harga: 38000, ket: ["—"] },
+          { nama: "Bronet 5GB", hari: 60, harga: 55000, ket: ["—"] },
+          { nama: "Bronet 8GB", hari: 60, harga: 75000, ket: ["—"] },
+          { nama: "Bronet 10GB", hari: 60, harga: 90000, ket: ["—"] },
+          { nama: "Bronet 12GB", hari: 60, harga: 100000, ket: ["—"] },
+          { nama: "Bronet 16GB", hari: 60, harga: 116000, ket: ["—"] },
+        ]}
+      },
+      
+      "Indosat": {
+        "Paket Bulanan": { syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "Contoh Indosat 30GB", hari: 30, harga: 80000, ket: ["Ganti dengan data asli"] }
+        ]}
+      },
+
+      "Smartfren": {
+        "Paket Bulanan": { syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "Contoh Smartfren 30GB", hari: 30, harga: 65000, ket: ["Ganti dengan data asli"] }
+        ]}
+      },
+      
+      "Telkomsel": {
+        "Paket Bulanan": { syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "Contoh Telkomsel 25GB", hari: 30, harga: 85000, ket: ["Ganti dengan data asli"] }
+        ]}
+      },
+      
+      "Tri": {
+        "Happy": { syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "Happy 10GB", hari: 30, harga: null, ket: ["Contoh: ganti dengan data asli"] },
+          { nama: "Happy 25GB", hari: 30, harga: null, ket: ["Contoh: ganti dengan data asli"] }
+        ]},
+        "AON": { syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "AON 20GB", hari: 30, harga: null, ket: ["Contoh: ganti dengan data asli"] }
+        ]}
+      },
+
+      "XL": {
+        "Flex Max": {
+          ketKiri: true, syarat: ["—"], catatan: [
+            "Semua kuota utama: berlaku 24 jam, semua jaringan dan aplikasi, tanpa pembagian kuota malam.",
+            "Untuk semua umur kartu XL prabayar.",
+            "Tidak menambah masa aktif kartu SIM, kecuali jika masa aktif kartu SIM anda kurang dari 28 hari.",
+            "Kuota lama bisa ditumpuk kalau paket baru harganya sama atau lebih mahal. Kalau lebih murah, sisa kuota lama akan hangus."
+          ],
+          paket: [
+            { nama: "Flex Max 7GB",   hari: 28, harga: 36000, belumTerkonfirmasi: true, ket: ["• 7GB Kuota Utama", "• 35Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 13GB",  hari: 28, harga: 48000, belumTerkonfirmasi: true, ket: ["• 13GB Kuota Utama", "• 35Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 22GB",  hari: 28, harga: 58000, belumTerkonfirmasi: true, ket: ["• 20GB Kuota Utama", "• Kuota Lokal hingga 2GB", "• 60Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 36GB",  hari: 28, harga: 75000, belumTerkonfirmasi: true, ket: ["• 36GB Kuota Utama", "• 80Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 65GB",  hari: 28, harga: 95000, belumTerkonfirmasi: true, ket: ["• 65GB Kuota Utama", "• 100Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 100GB",  hari: 28, harga: 105000, belumTerkonfirmasi: true, ket: ["• 100GB Kuota Utama", "• 125Min Nelpon ke Semua Operator"], testi: ["flexmax100gb.jpg"] },
+            { nama: "Flex Max 150GB", hari: 28, harga: 148000, belumTerkonfirmasi: true, ket: ["• 150GB Kuota Utama", "• 150Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 400GB", hari: 28, harga: 198000, belumTerkonfirmasi: true, ket: ["• 400GB Kuota Utama", "• 200Min Nelpon ke Semua Operator"] }
+          ]
+        },
+        
+        "Flex Mini": {
+         ketKiri: true, syarat: ["Nomor XL prabayar harus aktif dan tidak sedang dalam masa tenggang."], catatan: ["Paket tidak diperpanjang otomatis.", "Lihat bonus lainnya di "],
+         paket: [
+           { nama: "Flex Mini 10GB", hari: 1, harga: 10000, belumTerkonfirmasi: true, ket: ["• 10GB Kuota Utama", "• 10Min Nelpon ke Semua Operator"] }, 
+           { nama: "Flex Mini 12GB", hari: 1, harga: 12000, belumTerkonfirmasi: true, ket: ["• 12GB Kuota Utama", "• 12Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 15GB", hari: 2, harga: 15000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 15Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 10GB", hari: 3, harga: 17000, belumTerkonfirmasi: true, ket: ["• 10GB Kuota Utama", "• 17Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 30GB", hari: 3, harga: 27000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "Flex Mini 10GB", hari: 5, harga: 20000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 20Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 60GB", hari: 5, harga: 40000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "Flex Mini 7,5GB", hari: 7, harga: 19000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "Flex Mini 15GB", hari: 7, harga: 26000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 26Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 22GB", hari: 7, harga: 32000, belumTerkonfirmasi: true, ket: ["• 22GB Kuota Utama", "• 32Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 33GB", hari: 7, harga: 40000, belumTerkonfirmasi: true, ket: ["• 33GB Kuota Utama", "• 40Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 80GB", hari: 7, harga: 52000, belumTerkonfirmasi: true, ket: ["• 80GB Kuota Utama", "• 50Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 11GB", hari: 10, harga: 30000, belumTerkonfirmasi: true, ket: ["• 11GB Kuota Utama", "• 30Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 125GB", hari: 10, harga: 75000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "Flex Mini 9GB", hari: 14, harga: 30000, belumTerkonfirmasi: true, ket: ["• 9GB Kuota Utama", "• 30Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 15GB", hari: 14, harga: 39000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 40Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 28GB", hari: 14, harga: 49000, belumTerkonfirmasi: true, ket: ["• 28GB Kuota Utama", "• 50Min Nelpon ke Semua Operator"] },
+            { nama: "Flex Max 60GB",  hari: 14, harga: 75000, belumTerkonfirmasi: true, ket: ["• 60GB Kuota Utama", "• 75Min Nelpon ke Semua Operator"] },
+           { nama: "Flex Mini 165GB", hari: 14, harga: 100000, belumTerkonfirmasi: true, ket: ["• 165GB Kuota Utama", "• 100Min Nelpon ke Semua Operator"] }
+           ]
+           },
+
+        "X-tra Kuota": {
+          ketKiri: true, syarat: ["Harus memiliki kuota utama yang masih aktif."], catatan: ["Pastikan anda memiliki kuota utama terlebih dahulu."],
+          paket: [
+            { nama: "XL Xtra Kuota 30GB", hari: 30, harga: 14000,
+              ket: ["• 15GB (Pukul 02.00-07.00 WITA)",
+"• 14GB (iFlix Super Nonton)", "• 1GB (YouTube, Instagram, Facebook, WhatsApp)"] } ] },
+
+        "XL Edukasi": {
+          syarat: ["—."], catatan: ["—"],
+          paket: [
+            { nama: "XL Xtra Edukasi 15GB", hari: 7, harga: 9000, ket: ["• Web/Aplikasi: Rumah Belajar, Spada Indonesia, Ruang Guru, Sekolahmu, dan lain-lain."] },
+            { nama: "XL Xtra Conference 15GB", hari: 7, harga: 12000, ket: ["• 15GB Akses ke Microsoft Teams, Zoom, Google Meet, Google Hangout, Google Classroom."] }
+          ]
+        },
+
+        "XL Hotrod": {
+          syarat: ["—"], catatan: ["—"],
+          paket: [
+            { nama: "Hotrod 800MB", hari: 30, harga: 9000, ket: ["• Kuota Berlaku 24 Jam di Seluruh Indonesia"] },
+            { nama: "Hotrod 3GB", hari: 30, harga: 27000, ket: ["• Kuota Berlaku 24 Jam di Seluruh Indonesia"] }
+          ]
+        },
+
+        "Cetak Perdana": {
+          belumTersedia: true,
+          syarat: ["—"], catatan: [
+            "Khusus kartu perdana baru yang belum registrasi. Tidak bisa untuk kartu yang sudah aktif.",
+            "Kuota utama berlaku 24 jam, semua jaringan dan aplikasi, tanpa kuota malam."
+          ],
+          paket: [
+            { nama: "Perdana 3GB",   hari: 30, harga: 15000,  ket: ["—"] },
+            { nama: "Perdana 8GB",   hari: 14, harga: 26000,  ket: ["—"] },
+            { nama: "Perdana 10GB",  hari: 28, harga: 34000,  ket: ["—"] },
+            { nama: "Perdana 19GB",  hari: 28, harga: 47000,  ket: ["—"] },
+            { nama: "Perdana 32GB",  hari: 28, harga: 68000,  ket: ["—"] },
+            { nama: "Perdana 80GB",  hari: 28, harga: 102000, ket: ["—"] }
+          ]
+        }
+      }
+    };
+
+    // Warna khas tiap operator (perkiraan, bebas lu ganti kodenya).
+    // Operator baru tanpa warna di sini otomatis pakai biru.
+    const WARNA = {
+      "Tri":       "#c2127a",
+      "XL":        "#0b6bcb",
+      "Axis":      "#7b2cbf",
+      "Smartfren": "#f97316",
+      "Telkomsel": "#e60012",
+      "Indosat":   "#f5b700"
+    };
+
+    function rupiah(angka) {
+      return "Rp" + angka.toLocaleString("id-ID");
+    }
+
+    let operatorDipilih = null;
+    let jenisDipilih = null;
+
+    const wadahOperator = document.getElementById("wadah-operator");
+    const wadahJenis = document.getElementById("wadah-jenis");
+    const wadahMasa = document.getElementById("wadah-masa");
+    const wadahDaftar = document.getElementById("wadah-daftar");
+
+    // Fungsi pembuat tombol, sama seperti di halaman game
+    function buatTombol(wadah, daftar, saatDipilih) {
+      wadah.innerHTML = "";
+      daftar.forEach(function (nama) {
+        const tombol = document.createElement("button");
+        tombol.textContent = nama;
+        tombol.onclick = function () {
+          saatDipilih(nama);
+          wadah.querySelectorAll("button").forEach(b => b.classList.remove("dipilih"));
+          tombol.classList.add("dipilih");
+        };
+        wadah.appendChild(tombol);
+      });
+    }
+
+    function petunjuk(wadah, teks) {
+      wadah.innerHTML = '<div class="petunjuk">' + teks + "</div>";
+    }
+
+    // Paket yang sedang dipilih user (null = belum ada)
+    let paketDipilih = null;
+
+    // Tulis harga: angka kalau ada, "Tanya admin" kalau harganya null
+    function teksHarga(p) {
+      return (p.harga === null) ? "Tanya admin" : rupiah(p.harga);
+    }
+
+    // ----- Kirim pesanan ke WhatsApp -----
+    // sudahSetuju = true kalau orang barusan menyetujui popup (ikut ditulis di chat)
+    function kirimKeWhatsApp(p, sudahSetuju) {
+    const nomor = document.getElementById("nomor").value.replace(/\D/g, "");
+// di dalam daftar baris, tambah:  "Nomor tujuan: " + nomor
+      const baris = [
+        "Halo, saya mau pesan paket:",
+        "Operator: " + operatorDipilih,
+        "Jenis: " + jenisDipilih,
+        "Paket: " + p.nama + " (" + p.hari + " hari)",
+        "Harga: " + teksHarga(p)
+      ];
+      if (sudahSetuju) {
+        baris.push(" ", "Saya sudah membaca dan setuju: paket ini belum pernah terjual, jika kuota yang masuk lebih sedikit bisa refund sesuai kesepakatan.");
+      }
+      window.location.href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(baris.join("\n"));
+    }
+
+    // ----- Popup persetujuan -----
+    const popup = document.getElementById("popup");
+    const centang = document.getElementById("centang");
+    const lanjut = document.getElementById("lanjut");
+    let paketPopup = null;
+
+    function bukaPopup(p) {
+      paketPopup = p;
+      centang.checked = false;
+      lanjut.disabled = true;    // tombol Lanjut mati sampai dicentang
+      popup.showModal();         // showModal = tampil di tengah, layar belakang gelap
+    }
+
+    centang.onchange = function () { lanjut.disabled = !centang.checked; };
+    document.getElementById("batal").onclick = function () { popup.close(); };
+    lanjut.onclick = function () {
+      popup.close();
+      kirimKeWhatsApp(paketPopup, true);
+    };
+
+    // ----- Popup foto testimoni -----
+    document.getElementById("tutup-foto").onclick = function () {
+      document.getElementById("popup-foto").close();
+    };
+
+    // Urutan tampilan: "bawaan" (sesuai data), "murah", atau "mahal"
+    let urutan = "bawaan";
+    function bandingHarga(a, b, arah) {
+      if (a.harga === null && b.harga === null) return 0;
+      if (a.harga === null) return 1;    // "Tanya admin" selalu di bawah
+      if (b.harga === null) return -1;
+      return arah * (a.harga - b.harga);
+    }
+
+    // Tampilkan daftar paket dari satu jenis dalam bentuk TABEL.
+    // hari = filter masa aktif (null = tampilkan semua)
+    // <tr> = satu baris, <td> = satu kotak (sel) di baris itu.
+    function tampilkanDaftar(data, hari) {
+      paketDipilih = null;                       // ganti jenis/masa aktif = pilihan lama dihapus
+      const bisaDipilih = !data.belumTersedia;   // jenis yang belum tersedia nggak bisa dipilih
+      let daftar = hari ? data.paket.filter(p => p.hari === hari) : data.paket.slice();
+      if (urutan === "murah") daftar.sort((a, b) => bandingHarga(a, b, 1));
+      if (urutan === "mahal") daftar.sort((a, b) => bandingHarga(a, b, -1));
+
+      // Satu paket = satu baris tabel. data-i = nomor urut paket (dipakai saat baris diketuk).
+      const baris = daftar.map(function (p, i) {
+        return `
+          <tr data-i="${i}" ${bisaDipilih ? 'class="pilih" tabindex="0"' : ""}>
+            <td><b>${p.nama}</b></td>
+            <td>${p.hari} hari</td>
+            <td class="${data.ketKiri ? 'ket-kiri' : ''}">${p.ket.join("<br>")}${p.testi ? '<div class="testi-tengah"><a href="#" class="testi">Lihat Pesan</a></div>' : ""}</td>
+            <td class="harga">${teksHarga(p)}</td>
+          </tr>`;
+      }).join("");
+
+      // Tulisan "Belum tersedia" di atas tabel (hanya kalau belumTersedia: true)
+      const belum = data.belumTersedia ? '<div class="belum">Belum tersedia: silakan hubungi admin jika tertarik.</div>' : "";
+
+      const urut = '<div class="urut"><label for="urut">Urutkan:</label><select id="urut">' +
+        '<option value="bawaan">Bawaan</option><option value="murah">Harga Termurah</option><option value="mahal">Harga Termahal</option></select></div>';
+
+      const peringatan = '<div class="peringatan">' + PERINGATAN + '<div class="tanggal">Harga Diperbarui: ' + TANGGAL_UPDATE + '</div></div>';
+
+      // Catatan di bawah tabel, diawali judul "Catatan:" (hanya kalau ada isinya)
+      const syarat = (data.syarat && data.syarat.length)
+        ? '<p class="syarat-judul">Syarat:</p><ul class="syarat">' +
+          data.syarat.map(c => "<li>" + c + "</li>").join("") + "</ul>"
+        : "";
+      const catatan = (data.catatan && data.catatan.length)
+        ? '<p class="catatan-judul">Catatan:</p><ul class="catatan">' +
+          data.catatan.map(c => "<li>" + c + "</li>").join("") + "</ul>"
+        : "";
+      const caraOrder = `
+        <div class="cara">
+          <b>Cara Order:</b>
+          <ol>
+            <li>Pilih paket yang mau dibeli.</li>
+            <li>Klik "Pesan lewat WhatsApp".</li>
+          </ol>
+        </div>`;
+
+      // Tombol WhatsApp disembunyikan kalau jenis ini belum tersedia
+      const tombol = bisaDipilih
+        ? '<a class="beli" id="tombol-wa" href="#">Pesan lewat WhatsApp</a>'
+        : "";
+
+      // <th> = judul kolom
+      wadahDaftar.innerHTML = belum + peringatan + urut + `
+        <div class="gulir">
+          <table>
+            <tr>
+              <th>Nama Paket</th>
+              <th>Masa Aktif</th>
+              <th>Keterangan</th>
+              <th>Harga</th>
+            </tr>
+            ${baris}
+          </table>
+        </div>` + syarat + catatan + caraOrder + tombol;
+
+      // Pilihan urutan harga
+      const pilihUrut = document.getElementById("urut");
+      pilihUrut.value = urutan;
+      pilihUrut.onchange = function () {
+        urutan = pilihUrut.value;
+        tampilkanDaftar(data, hari);
+      };
+
+      // Tulisan "Lihat Pesan" diketuk -> popup foto (baris nggak ikut kepilih)
+      wadahDaftar.querySelectorAll("a.testi").forEach(function (a) {
+        a.onclick = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const p = daftar[Number(a.closest("tr").dataset.i)];
+          document.getElementById("isi-foto").innerHTML =
+            p.testi.map(f => '<img src="' + f + '" alt="Testimoni">').join("");
+          document.getElementById("popup-foto").showModal();
+        };
+      });
+
+      if (!bisaDipilih) return;
+
+      // Baris diketuk -> tandai sebagai dipilih dan simpan paketnya
+      const semuaBaris = wadahDaftar.querySelectorAll("tr.pilih");
+      semuaBaris.forEach(function (tr) {
+        function pilih() {
+          semuaBaris.forEach(t => t.classList.remove("dipilih"));
+          tr.classList.add("dipilih");
+          paketDipilih = daftar[Number(tr.dataset.i)];
+        }
+        tr.onclick = pilih;
+        tr.onkeydown = function (e) {   // biar bisa dipilih lewat keyboard juga
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pilih(); }
+        };
+      });
+
+      // Tombol WhatsApp diketuk
+      document.getElementById("tombol-wa").onclick = function (e) {
+        e.preventDefault();   // jangan langsung pindah ke WhatsApp, cek dulu
+        if (paketDipilih === null) {
+          alert("Pilih paket dulu ya.");
+          return;
+        }
+        if (document.getElementById("nomor").value.trim() === "") { alert("Isi nomor tujuan dulu ya."); return; }
+        if (paketDipilih.belumTerkonfirmasi) {
+          bukaPopup(paketDipilih);               // minta persetujuan dulu
+        } else {
+          kirimKeWhatsApp(paketDipilih, false);  // langsung kirim
+        }
+      };
+    }
+
+    // Langkah 1: tombol operator. Saat diketuk, tombol JENIS ikut berganti.
+    buatTombol(wadahOperator, Object.keys(OPERATOR), function (op) {
+      operatorDipilih = op;
+      // Simpan warna operator ke variabel CSS --warna (dipakai judul tabel)
+      document.documentElement.style.setProperty("--warna", WARNA[op] || "#1f5eff");
+      jenisDipilih = null;
+      petunjuk(wadahMasa, "Pilih jenis paket dulu.");
+      petunjuk(wadahDaftar, "Pilih jenis paket dulu.");
+
+      // Langkah 2: tombol jenis paket milik operator itu.
+      buatTombol(wadahJenis, Object.keys(OPERATOR[op]), function (jenis) {
+        jenisDipilih = jenis;
+        const data = OPERATOR[op][jenis];
+        const hariAda = [...new Set(data.paket.map(p => p.hari))].sort((a, b) => a - b);
+
+        // Langkah 3: tombol masa aktif (otomatis dari data). Yang pertama langsung terpilih.
+        buatTombol(wadahMasa, hariAda.map(h => h + " hari"), function (m) {
+          tampilkanDaftar(data, parseInt(m));
+        });
+        wadahMasa.querySelector("button").click();
+      });
+    });
+
+    // Beri garis warna di sisi kiri tiap tombol operator
+    wadahOperator.querySelectorAll("button").forEach(function (tombol) {
+      const warna = WARNA[tombol.textContent] || "#1f5eff";
+      tombol.style.borderLeft = "6px solid " + warna;
+    });
+
+    petunjuk(wadahJenis, "Pilih operator dulu.");
+    petunjuk(wadahMasa, "Pilih jenis paket dulu.");
+    petunjuk(wadahDaftar, "Belum ada yang dipilih.");
+  </script>
+  <footer class="hak-cipta">&copy; 2026 MaLTa</footer>
+</body>
+</html>

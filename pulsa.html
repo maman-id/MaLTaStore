@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulsa dan Masa Aktif - MaLTa</title>
+  <meta name="description" content="Beli pulsa dan masa aktif. Pilih operator dan nominal, lalu pesan lewat WhatsApp.">
+  <meta name="theme-color" content="#1f5eff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pulsa dan Masa Aktif - MaLTa">
+  <meta property="og:description" content="Beli pulsa dan masa aktif. Pilih operator dan nominal, lalu pesan lewat WhatsApp.">
+
+  <style>
+    /* Warna tema: terang (bawaan) dan gelap (otomatis ikut pengaturan HP) */
+    :root {
+      color-scheme: light dark;
+      --latar: #f2f5f9;
+      --teks: #13203a;
+      --kartu: white;
+      --garis: #d9e0ea;
+      --abu: #5b6780;
+      --pilih-bg: #e8efff;
+      --hover: #f5f8ff;
+      --info: #eef3ff;
+      --belum-bg: #fff4e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --latar: #0f1626;
+        --teks: #e6ebf5;
+        --kartu: #172036;
+        --garis: #2a3550;
+        --abu: #9aa7c0;
+        --pilih-bg: #1e2f5c;
+        --hover: #1c2742;
+        --info: #172545;
+        --belum-bg: #3a2c0f;
+      }
+    }
+
+  html { font-size: 100%; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--latar);
+      color: var(--teks);
+      margin: 0;
+      padding: 20px 14px;
+    }
+    .isi { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 0.75rem; margin: 0 0 16px; }
+    label { display: block; font-weight: 700; font-size: 0.5rem; margin-bottom: 6px; }
+
+    input {
+      width: 100%;
+      font-size: 0.5rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-sizing: border-box;   /* biar lebar input nggak melebihi layar */
+      background: var(--kartu);
+      color: var(--teks);
+    }
+
+    /* Tombol nominal dibaris 2 kolom */
+    .nominal {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nominal button {
+      font-size: 0.5rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      background: var(--kartu);
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    /* Tulisan harga kecil di bawah nominal */
+    .nominal .harga {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.5rem;
+      font-weight: 400;
+      color: var(--abu);
+    }
+
+    /* Kelas "dipilih" ditambah lewat JavaScript saat tombol diketuk */
+    .nominal button.dipilih {
+      border-color: #1f5eff;
+      background: var(--pilih-bg);
+    }
+
+    .kirim {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.5rem;
+      padding: 12px;
+      border-radius: 8px;
+      background: #1f5eff;
+      color: white;
+    }
+    .balik { display: inline-block; margin-top: 16px; color: var(--abu); }
+    .petunjuk { grid-column: 1 / -1; color: var(--abu); }
+    .peringatan {
+      display: none;
+      background: var(--info);
+      border-left: 4px solid #1f5eff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.5rem;
+      margin: -8px 0 16px;
+    }
+    .petunjuk, .belum, .balik { font-size: 0.5rem; }
+    .beli { font-size: 0.65rem; }
+    /* Hak cipta di tengah bawah */
+    .hak-cipta { max-width: 560px; margin: 24px auto 0; text-align: center; font-size: 0.5rem; color: var(--abu); }
+  </style>
+</head>
+
+<body>
+  <div class="isi">
+    <h1>Isi Pulsa</h1>
+
+    <label for="nomor">Nomor HP</label>
+    <input id="nomor" type="tel" placeholder="08xxxxxxxxxx">
+
+    <label>Pilih Operator</label>
+    <div class="nominal" id="operator"></div>
+    <div class="peringatan" id="peringatan"></div>
+
+    <label>Pilih Jenis</label>
+    <div class="nominal" id="jenis"></div>
+
+    <label>Pilih Nominal</label>
+    <div class="nominal" id="nominal"></div>
+
+    <a class="kirim" id="kirim" href="#">Pesan lewat WhatsApp</a>
+    <a class="balik" href="index.html">Kembali</a>
+  </div>
+
+  <script>
+    const NOMOR_WA = "6281234567890";
+
+    // ----- DATA HARGA -----
+    // Pulsa            : [nominal, harga bayar]  -> tulisan tombolnya otomatis "5.000" dst
+    // Masa Aktif Kartu : [jumlah hari, harga bayar]  -> tombolnya otomatis "30 Hari" dst
+    // Operator baru (misal Axis): tambah satu blok di sini DAN satu baris di PREFIX bawah.
+    const DATA = {
+      "Axis": {
+        "Pulsa": [
+          [5000, 7000], [10000, 12000], [15000, 16500], [25000, 26500], [30000, 31500], [40000, 41500],
+          [50000, 51500], [60000, 61500], [70000, 71500], [80000, 81500], [90000, 91500],
+          [100000, 101000], [200000, 201000]
+        ],
+        "Masa Aktif Kartu": [
+          [30, 8000]
+        ]
+      },
+      "Indosat": {
+        "Pulsa": [
+          [5000, 8000], [10000, 13000], [15000, 17000], [20000, 22000], [25000, 27000], [30000, 32000],
+          [40000, 41500], [50000, 50000], [60000, 60000], [70000, 70000], [80000, 80000],
+          [100000, 98000], [150000, 148000], [200000, 195000]
+        ],
+        "Masa Aktif Kartu": [
+          [30, 16000], [90, 37000], [180, 62000], [360, 110000]
+        ]
+      },
+       // Smartfren nggak punya Masa Aktif Kartu, jadi cuma "Pulsa" (tombol Masa Aktif nggak muncul).
+      "Smartfren": {
+        "Pulsa": [
+          [5000, 6500], [10000, 11500], [15000, 16500], [20000, 21500], [25000, 26500], [30000, 31500],
+          [40000, 41500], [50000, 51500], [60000, 61500], [70000, 71500], [80000, 81500],
+          [90000, 91500], [100000, 101500]
+        ]
+      },
+      "Telkomsel": {
+        "Pulsa": [
+          [5000, 6500], [10000, 11500], [15000, 16500], [20000, 21500], [25000, 26500], [30000, 31500],
+          [40000, 41500], [50000, 50000], [75000, 75000], [100000, 99000], [200000, 198000]
+        ],
+        "Masa Aktif Kartu": [
+          [90, 37000], [180, 63000], [300, 103000], [360, 115000]
+        ]
+      },
+      "Tri": {
+        "Pulsa": [
+          [5000, 6500], [10000, 11500], [15000, 16500], [20000, 21500], [25000, 26500], [30000, 31500],
+          [35000, 36000], [40000, 41000], [50000, 50000], [60000, 60000], [70000, 70000], [80000, 80000],
+          [90000, 90000], [100000, 98000], [125000, 124000], [150000, 148000], [200000, 196000],
+          [250000, 248000], [300000, 298000]
+        ],
+        "Masa Aktif Kartu": [
+          [30, 16000], [90, 34000], [210, 42000], [240, 44000], [270, 46000], [300, 50000], [330, 55000]
+        ]
+      },
+      "XL": {
+        "Pulsa": [
+          [5000, 7000], [10000, 12000], [15000, 16500], [25000, 26500], [30000, 31500], [40000, 41500],
+          [50000, 51500], [60000, 61500], [70000, 71500], [80000, 81500], [90000, 91500],
+          [100000, 101000], [150000, 151000], [200000, 201000]
+        ],
+        "Masa Aktif Kartu": [
+          [30, 8000]
+        ]
+      } 
+    };
+
+    // ----- DETEKSI OPERATOR dari 4 angka pertama nomor -----
+    // Cuma tebakan awal. Pembeli tetap bisa ganti operator sendiri.
+    const PREFIX = {
+      "Telkomsel": ["0811", "0812", "0813", "0821", "0822", "0823", "0851", "0852", "0853"],
+      "Indosat":   ["0814", "0815", "0816", "0855", "0856", "0857", "0858"],
+      "XL":        ["0817", "0818", "0819", "0859", "0877", "0878"],
+      "Tri":       ["0895", "0896", "0897", "0898", "0899"],
+      "Axis":      ["0831", "0832", "0833", "0838"],
+      "Smartfren": ["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888", "0889"]
+    };
+
+    function rupiah(angka) {
+      return "Rp" + angka.toLocaleString("id-ID");
+    }
+
+    // Ubah daftar pasangan [angka, harga] jadi {label, harga}
+    function bentukItem(jenis, pasangan) {
+      return {
+        label: jenis === "Pulsa" ? pasangan[0].toLocaleString("id-ID") : pasangan[0] + " Hari",
+        harga: pasangan[1]
+      };
+    }
+
+    // Rapikan nomor: buang spasi/tanda, ubah 62xxx jadi 0xxx
+    function rapikanNomor(teks) {
+      let n = teks.replace(/\D/g, "");
+      if (n.startsWith("62")) n = "0" + n.slice(2);
+      return n;
+    }
+
+    function deteksiOperator(nomor) {
+      if (nomor.length < 4) return null;
+      const awal = nomor.slice(0, 4);
+      for (const nama in PREFIX) {
+        if (PREFIX[nama].includes(awal)) return nama;
+      }
+      return null;
+    }
+
+    let operatorDipilih = null;
+    let operatorTebakan = null;    // hasil deteksi dari nomor
+    let manual = false;            // true kalau pembeli ganti operator sendiri
+    let awalTerakhir = "";         // 4 angka pertama terakhir, buat tahu kapan nomor berganti
+    let jenisDipilih = null;
+    let pilihan = null;
+
+    const kotakNomor = document.getElementById("nomor");
+    const wadahOperator = document.getElementById("operator");
+    const wadahJenis = document.getElementById("jenis");
+    const wadahNominal = document.getElementById("nominal");
+    const kotakPeringatan = document.getElementById("peringatan");
+
+    function petunjuk(wadah, teks) {
+      wadah.innerHTML = '<div class="petunjuk">' + teks + "</div>";
+    }
+
+    // Bikin deretan tombol; isiTombol = fungsi yang nentuin isi tulisan tombolnya
+    function buatTombol(wadah, daftar, isiTombol, saatDipilih) {
+      wadah.innerHTML = "";
+      daftar.forEach(function (item) {
+        const tombol = document.createElement("button");
+        tombol.innerHTML = isiTombol(item);
+        tombol.onclick = function () {
+          saatDipilih(item);
+          tandai(wadah, tombol);
+        };
+        wadah.appendChild(tombol);
+      });
+    }
+
+    function tandai(wadah, tombol) {
+      wadah.querySelectorAll("button").forEach(b => b.classList.remove("dipilih"));
+      tombol.classList.add("dipilih");
+    }
+
+    // Tulisan kecil kalau operator pilihan pembeli beda dari tebakan
+    function perbaruiPeringatan() {
+      if (operatorTebakan && operatorDipilih && operatorTebakan !== operatorDipilih) {
+        kotakPeringatan.textContent = "Nomor ini biasanya " + operatorTebakan +
+          ". Kalau nomormu sudah pindah ke " + operatorDipilih + ", abaikan ini ya.";
+        kotakPeringatan.style.display = "block";
+      } else {
+        kotakPeringatan.style.display = "none";
+      }
+    }
+
+    // Pilih operator (otomatis atau manual) -> tombol Jenis ikut berganti
+    function pilihOperator(nama, dariPembeli) {
+      operatorDipilih = nama;
+      manual = dariPembeli;
+      jenisDipilih = null;
+      pilihan = null;
+      wadahOperator.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("dipilih", b.dataset.nama === nama);
+      });
+      perbaruiPeringatan();
+
+      buatTombol(wadahJenis, Object.keys(DATA[nama]), j => j, function (jenis) {
+        jenisDipilih = jenis;
+        pilihan = null;
+        buatTombol(wadahNominal,
+          DATA[nama][jenis].map(p => bentukItem(jenis, p)),
+          item => item.label + '<span class="harga">Bayar ' + rupiah(item.harga) + '</span>',
+          function (item) { pilihan = item; });
+      });
+      petunjuk(wadahNominal, "Pilih jenis dulu.");
+    }
+
+    // Tombol operator
+    Object.keys(DATA).forEach(function (nama) {
+      const tombol = document.createElement("button");
+      tombol.textContent = nama;
+      tombol.dataset.nama = nama;
+      tombol.onclick = function () { pilihOperator(nama, true); };
+      wadahOperator.appendChild(tombol);
+    });
+
+    // Setiap kali nomor diketik
+    kotakNomor.oninput = function () {
+      const nomor = rapikanNomor(kotakNomor.value);
+      const awal = nomor.slice(0, 4);
+      if (awal !== awalTerakhir) {   // 4 angka pertama berubah = anggap nomor baru
+        awalTerakhir = awal;
+        manual = false;
+      }
+      operatorTebakan = deteksiOperator(nomor);
+      if (operatorTebakan && DATA[operatorTebakan] && !manual && operatorDipilih !== operatorTebakan) {
+        pilihOperator(operatorTebakan, false);
+      }
+      perbaruiPeringatan();
+    };
+
+    petunjuk(wadahJenis, "Pilih operator dulu.");
+    petunjuk(wadahNominal, "Pilih jenis dulu.");
+
+    // Tombol "Pesan lewat WhatsApp"
+    document.getElementById("kirim").onclick = function (e) {
+      const nomor = rapikanNomor(kotakNomor.value);
+
+      if (nomor === "" || operatorDipilih === null || jenisDipilih === null || pilihan === null) {
+        e.preventDefault();
+        alert("Isi nomor HP, pilih operator, jenis, dan nominal dulu ya.");
+        return;
+      }
+
+      let pesan = "Halo, saya mau pesan " + jenisDipilih + " " + operatorDipilih + " " + pilihan.label +
+                  " (" + rupiah(pilihan.harga) + ") untuk nomor " + nomor;
+      if (operatorTebakan && operatorTebakan !== operatorDipilih) {
+        pesan += "\n(Operator dipilih manual, deteksi nomor: " + operatorTebakan + ")";
+      }
+      this.href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+    };
+  </script>
+  <footer class="hak-cipta">&copy; 2026 MaLTa</footer>
+</body>
+</html>

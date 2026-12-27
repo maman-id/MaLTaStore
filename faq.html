@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ - MaLTa</title>
+  <meta name="description" content="Pertanyaan yang sering ditanya soal cara order, pembayaran, dan refund kuota.">
+  <meta name="theme-color" content="#1f5eff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FAQ - MaLTa">
+  <meta property="og:description" content="Pertanyaan yang sering ditanya soal cara order, pembayaran, dan refund kuota.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --latar: #f2f5f9; --teks: #13203a; --kartu: white; --garis: #d9e0ea; --abu: #5b6780;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --latar: #0f1626; --teks: #e6ebf5; --kartu: #172036; --garis: #2a3550; --abu: #9aa7c0; }
+    }
+    html { font-size: 100%; }
+    body { font-family: system-ui, sans-serif; background: var(--latar); color: var(--teks); margin: 0; padding: 20px 14px; }
+    .isi { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 0.75rem; margin: 0 0 16px; }
+    details { background: var(--kartu); border: 1.5px solid var(--garis); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.5rem; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p, details ul { margin: 8px 0 0; }
+    details ul { padding-left: 18px; }
+    .hitung { display: grid; gap: 8px; margin-top: 10px; }
+    .hitung label { font-weight: 700; font-size: 0.5rem; }
+    .hitung input { font: inherit; font-size: 0.55rem; padding: 8px; border: 1.5px solid var(--garis); border-radius: 8px; background: var(--latar); color: var(--teks); width: 100%; box-sizing: border-box; }
+    .hasil { font-weight: 700; font-size: 0.6rem; margin-top: 4px; }
+    .balik { display: inline-block; color: var(--abu); font-size: 0.5rem; margin-top: 8px; }
+    .hak-cipta { max-width: 560px; margin: 24px auto 0; text-align: center; font-size: 0.5rem; color: var(--abu); }
+  </style>
+</head>
+<body>
+  <div class="isi">
+    <h1>Pertanyaan yang Sering Ditanya</h1>
+
+    <details open>
+      <summary>Bagaimana Cara Memesan?</summary>
+      <p>Pilih operator, jenis paket, dan masa aktif, ketuk paket yang diinginkan, lalu klik "Pesan lewat WhatsApp". Pesanan akan terkirim otomatis ke admin.</p>
+    </details>
+
+    <details>
+      <summary>Bagaimana Cara Bayarnya?</summary>
+      <p>Metode pembayaran akan diinformasikan admin lewat WhatsApp setelah pesanan dikirim.</p>
+    </details>
+
+    <details>
+      <summary>Berapa Lama Prosesnya?</summary>
+      <p>Proses dimulai setelah pembayaran dikonfirmasi admin. Lama proses bisa berbeda tiap paket, silakan tanyakan ke admin.</p>
+    </details>
+
+    <details>
+      <summary>Syarat Nomor yang Dipakai?</summary>
+      <p>Nomor harus aktif dan tidak sedang dalam masa tenggang. Syarat lain tiap jenis paket ada di bawah tabel paket.</p>
+    </details>
+
+    <details>
+      <summary>Bagaimana Kalau Kuota yang Masuk Kurang?</summary>
+      <p>Hubungi admin. Refund dihitung dari selisih kuota yang kurang, dengan rumus:</p>
+      <ul>
+        <li>Harga per GB = harga paket ÷ kuota di nama paket</li>
+        <li>Refund = kuota yang kurang × harga per GB</li>
+      </ul>
+      <p>Contoh: paket 100GB harga Rp100.000, kuota yang masuk 90GB. Harga per GB = Rp1.000, kurang 10GB, jadi refund Rp10.000.</p>
+      <p>Nominal akhir tetap disepakati admin dan pembeli sebelum pesanan disetujui.</p>
+
+      <div class="hitung">
+        <label for="h">Harga Paket (Rp)</label>
+        <input id="h" type="number" inputmode="numeric" min="0" placeholder="100000">
+        <label for="t">Kuota di Nama Paket (GB)</label>
+        <input id="t" type="number" inputmode="decimal" min="0" placeholder="100">
+        <label for="m">Kuota yang Masuk (GB)</label>
+        <input id="m" type="number" inputmode="decimal" min="0" placeholder="90">
+        <div class="hasil" id="hasil">Refund: isi ketiga kolom dulu.</div>
+      </div>
+    </details>
+
+    <a class="balik" href="paket-internet.html">Kembali ke Daftar Paket</a>
+  </div>
+
+  <script>
+    const h = document.getElementById("h"), t = document.getElementById("t"), m = document.getElementById("m");
+    const hasil = document.getElementById("hasil");
+
+    function hitung() {
+      const harga = parseFloat(h.value), tulis = parseFloat(t.value), masuk = parseFloat(m.value);
+      if (!(harga >= 0) || !(tulis > 0) || isNaN(masuk)) {
+        hasil.textContent = "Refund: isi ketiga kolom dulu.";
+        return;
+      }
+      const kurang = Math.max(0, tulis - masuk);
+      const refund = Math.round(kurang * (harga / tulis));
+      hasil.textContent = "Refund: Rp" + refund.toLocaleString("id-ID") + " (kurang " + kurang + "GB)";
+    }
+    [h, t, m].forEach(i => i.addEventListener("input", hitung));
+  </script>
+  <footer class="hak-cipta">&copy; 2026 MaLTa</footer>
+</body>
+</html>

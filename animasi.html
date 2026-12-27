@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animasi MaLTa</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap');
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+svg{position:fixed;top:0;left:0;width:100%;height:100%;font-family:system-ui,sans-serif;font-weight:700;--langit:#b8bdd0;--tanah:#6b5b95;--garis:#17204a}
+.p1,.p2{--langit:#a9d8ff}.p3{--langit:#c4ecff}.p4{--langit:#ffd84d}
+@media (prefers-color-scheme:dark){svg{--langit:#8e94ad;--tanah:#4a3f70}.p1,.p2{--langit:#7fa8cc}.p3{--langit:#8fc0d4}.p4{--langit:#c9a93c}}
+.tower{fill:none;stroke:var(--garis);stroke-linecap:round}
+.gelombang,.ikon,.confetti,.cerah,.centang{display:none}
+.p3 .gelombang,.p4 .gelombang,.p3 .cerah,.p4 .cerah,.p3 .centang,.p4 .ikon,.p4 .confetti{display:inline}
+.p3 .mendung,.p4 .mendung{display:none}
+.gelombang{animation:kedip .8s infinite alternate}
+@keyframes kedip{to{opacity:.2}}
+.ikon>g{animation:lompat .7s ease-in-out infinite alternate}
+@keyframes lompat{to{transform:translateY(-10px)}}
+.confetti rect{animation:jatuh 1.6s linear infinite}
+@keyframes jatuh{from{transform:translateY(20px)}to{transform:translateY(190px)}}
+#txt{font-family:'Fredoka',sans-serif!important;font-weight:600}
+</style>
+</head>
+<body>
+<!-- Tinggi banner diatur dari height iframe di web lu -->
+<svg id="s" class="p0" viewBox="0 0 390 175">
+<rect width="390" height="400" style="fill:var(--langit)"/>
+<g id="dunia">
+<rect y="188" width="390" height="40" style="fill:var(--tanah)"/>
+<!-- AWAN MENDUNG & MATAHARI -->
+<g transform="translate(0 28)"><g class="mendung" fill="#7c849e"><circle cx="325" cy="72" r="14"/><circle cx="344" cy="64" r="18"/><circle cx="362" cy="74" r="13"/></g>
+<circle class="cerah" cx="345" cy="70" r="18" fill="#ffb300"/></g>
+<!-- MENARA SINYAL -->
+<g class="tower" stroke-width="3"><path d="M20 188L40 95L60 188M27 155H53M33 125H47"/><circle cx="40" cy="90" r="4"/>
+<path class="gelombang" d="M54 78q10 12 0 24M65 70q18 20 0 40M26 78q-10 12 0 24M15 70q-18 20 0 40"/></g>
+<!-- KUCING EMPAT KAKI (sebelum joget) -->
+<g id="kucing4" fill="#f28c28">
+<path d="M296 169q16 -3 10 -26" fill="none" stroke="#f28c28" stroke-width="6" stroke-linecap="round"/>
+<path d="M266 172V185M275 172V185M287 172V185M296 172V185" stroke="#f28c28" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="280" cy="169" rx="21" ry="11"/>
+<circle cx="258" cy="157" r="13"/><path d="M246 152l0 -16l12 9zM270 152l0 -16l-12 9z"/>
+<path d="M253 155h1M263 155h1" stroke="#17204a" stroke-width="3.5" stroke-linecap="round"/>
+<path id="mulut4" fill="none" stroke="#17204a" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<!-- KUCING BERDIRI (pas joget) -->
+<g id="berdiri" transform="translate(0 38)">
+<g id="kucing">
+<path d="M290 138q20 0 14 -26" fill="none" stroke="#f28c28" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke="#f28c28" stroke-width="7" stroke-linecap="round"><path d="M266 140L262 150M284 140L288 150"/><path id="tanganK"/></g>
+<ellipse cx="275" cy="132" rx="15" ry="14" fill="#f28c28"/>
+<g fill="#f28c28"><circle cx="275" cy="110" r="14"/><path d="M262 104l1 -16l11 9zM288 104l-1 -16l-11 9z"/></g>
+<path d="M270 108h1M280 108h1" stroke="#17204a" stroke-width="3.5" stroke-linecap="round"/>
+<path id="mulutK" fill="none" stroke="#17204a" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+</g>
+<!-- ORANG -->
+<g transform="translate(195 188) scale(.62) translate(-180 -292)">
+<g id="man" style="stroke:var(--garis)" stroke-width="10" stroke-linecap="round" fill="none">
+<path id="legs"/><path d="M180 190V245"/><path id="arms"/>
+<g id="head"><circle cx="180" cy="158" r="30" fill="#ffc9a3" stroke-width="5"/><path d="M170 153h1M190 153h1" stroke-width="7"/><path id="mouth" stroke-width="4"/></g>
+</g>
+<g id="phone"><rect x="-11" y="-18" width="22" height="36" rx="4" fill="#17204a"/><rect x="-7" y="-13" width="14" height="24" fill="#7ef0c1"/></g>
+</g>
+
+<!-- IKON: chat, video, musik, game -->
+<g transform="translate(0 34)"><g class="ikon"> <!-- 34 = turunin ikon; makin gede makin ke bawah -->
+<g><circle cx="100" cy="85" r="15" fill="#25d366"/><path d="M93 81h14M93 88h9" stroke="#fff" stroke-width="3"/></g>
+<g style="animation-delay:.2s"><rect x="128" y="55" width="32" height="24" rx="6" fill="#e8433f"/><path d="M139 61l11 6l-11 6z" fill="#fff"/></g>
+<g style="animation-delay:.4s"><circle cx="250" cy="72" r="15" fill="#7b2cbf"/><path d="M248 78V63l8 3" fill="none" stroke="#fff" stroke-width="3"/><circle cx="245" cy="78" r="4" fill="#fff"/></g>
+<g style="animation-delay:.1s"><rect x="285" y="100" width="36" height="22" rx="11" fill="#1f5eff"/><path d="M291 111h10M296 106v10M310 108h1M315 114h1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+</g></g>
+<!-- CENTANG PAKET MASUK -->
+<g class="centang"><circle cx="232" cy="118" r="12" fill="#17b978"/><path d="M226 118l4 4l8 -8" fill="none" stroke="#fff" stroke-width="3"/></g>
+<!-- CONFETTI -->
+<g class="confetti"><rect x="80" y="30" width="6" height="10" fill="#e8433f"/><rect x="125" y="30" width="6" height="10" fill="#1f5eff" style="animation-delay:.5s"/><rect x="170" y="30" width="6" height="10" fill="#17b978" style="animation-delay:1s"/><rect x="230" y="30" width="6" height="10" fill="#c2127a" style="animation-delay:.3s"/><rect x="300" y="30" width="6" height="10" fill="#7b2cbf" style="animation-delay:.8s"/><rect x="365" y="30" width="6" height="10" fill="#f97316" style="animation-delay:1.2s"/></g>
+</g>
+<!-- BALON TEKS -->
+<rect x="135" y="4" width="120" height="22" rx="13" fill="#fff"/>
+<text id="txt" x="195" y="19" text-anchor="middle" font-size="10" fill="#17204a"></text>
+</svg>
+<script>
+const $=id=>document.getElementById(id);
+const isi=(id,attr,nilai)=>{const e=$(id);if(e)e.setAttribute(attr,nilai)};
+const tampil=(id,ya)=>isi(id,'display',ya?'inline':'none');
+// Tinggi gambar ngikutin tinggi iframe
+function ukur(){
+  const H=Math.max(150,390*innerHeight/innerWidth);
+  isi('s','viewBox',`0 0 390 ${H}`);
+  isi('dunia','transform',`translate(0 ${H-205})`);
+}
+addEventListener('resize',ukur);ukur();
+// [mulai di detik ke-, teks]
+const ADEGAN=[[0,'Yah, kuota abis nih'],[1.5,'Isi dulu lah di MaLTa'],[4,'( Proses bentar )'],[5.5,'Paket langsung masuk'],[7,'Bisa internetan lagi :)']];
+const DURASI=12;
+const awal=performance.now();
+function frame(now){
+  const t=((now-awal)/1000)%DURASI;
+  const dance=t>=7, buy=t>=1.5&&t<7, masuk=t>=5.5;
+  let i=0;
+  ADEGAN.forEach((a,n)=>{if(t>=a[0])i=n});
+  isi('s','class','p'+i);
+  $('txt').textContent=ADEGAN[i][1];
+
+  // ===== GERAKAN ORANG =====
+  const w=dance?Math.sin(t*10):0;    // 10 = kecepatan joget
+  const x=w*14;                      // 14 = jauhnya geser kiri-kanan
+  const y=dance?-Math.abs(w)*16:0;   // 16 = tinggi lompatan
+  isi('man','transform',`translate(${x} ${y})`);
+  // kaki: 160 dan 200 = posisi telapak, 12 = ayunan
+  isi('legs','d',`M180 245L${160-w*12} 292M180 245L${200-w*12} 292`);
+  let hx=212,hy=215,arms;            // hx,hy = posisi tangan yang pegang HP
+  if(dance){hx=228;hy=165+w*35;      // 35 = ayunan tangan pas joget
+    arms=`M180 200L132 ${165-w*35}M180 200L${hx} ${hy}`}
+  else{if(buy)hy=205+Math.sin(t*14)*4; // 14 = cepat ngetik, 4 = getarannya
+    arms=`M180 200L${buy?200:152} ${buy?220:245}M180 200L${hx} ${hy}`}
+  isi('arms','d',arms);
+  // kepala: 10 = derajat nunduk / goyang
+  isi('head','transform',t<5.5?'rotate(10 180 190) translate(0 5)':`rotate(${w*10} 180 190)`);
+  // mulut: sedih, mangap seneng, senyum
+  isi('mouth','d',t<5.5?'M170 175q10 -9 20 0':dance?'M167 167q13 18 26 0z':'M170 170q10 7 20 0');
+  isi('phone','transform',`translate(${hx+x} ${hy+y})`);
+
+  // ===== KUCING =====
+  tampil('kucing4',!dance);tampil('berdiri',dance);   // joget = berdiri kayak manusia
+  isi('mulut4','d',masuk?'M253 162q5 6 10 0':'M253 163h10');  // senyum : datar
+  isi('kucing','transform',`translate(0 ${y*.5})`);   // .5 = tinggi lompatan kucing
+  isi('tanganK','d',`M264 128L250 ${112-w*8}M286 128L300 ${112+w*8}`);  // 8 = ayunan tangan
+  isi('mulutK','d','M270 116q5 6 10 0');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
