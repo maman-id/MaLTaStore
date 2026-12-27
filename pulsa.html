@@ -158,7 +158,7 @@
           [100000, 101000], [200000, 201000]
         ],
         "Masa Aktif Kartu": [
-          [30, 8000]
+          [30, 8000, "Membuat genap jadi 30 Hari"]
         ]
       },
       "Indosat": {
@@ -185,7 +185,7 @@
           [40000, 41500], [50000, 50000], [75000, 75000], [100000, 99000], [200000, 198000]
         ],
         "Masa Aktif Kartu": [
-          [90, 37000], [180, 63000], [300, 103000], [360, 115000]
+          [90, 36000], [180, 63000], [300, 103000], [360, 115000]
         ]
       },
       "Tri": {
@@ -206,7 +206,7 @@
           [100000, 101000], [150000, 151000], [200000, 201000]
         ],
         "Masa Aktif Kartu": [
-          [30, 8000]
+          [30, 8000, "Membuat genap jadi 30 Hari"]
         ]
       } 
     };
@@ -227,9 +227,9 @@
     }
 
     // Ubah daftar pasangan [angka, harga] jadi {label, harga}
-    function bentukItem(jenis, pasangan) {
+        function bentukItem(jenis, pasangan) {
       return {
-        label: jenis === "Pulsa" ? pasangan[0].toLocaleString("id-ID") : pasangan[0] + " Hari",
+        label: pasangan[2] || (jenis === "Pulsa" ? pasangan[0].toLocaleString("id-ID") : pasangan[0] + " Hari"),
         harga: pasangan[1]
       };
     }

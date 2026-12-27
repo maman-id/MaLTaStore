@@ -308,8 +308,13 @@
       },
       
       "Telkomsel": {
-        "Paket Bulanan": { syarat: ["—"], catatan: ["—"], paket: [
-          { nama: "Contoh Telkomsel 25GB", hari: 30, harga: 85000, ket: ["Ganti dengan data asli"] }
+         "Alll Jaringan": { syarat: ["—"], catatan: ["Tidak menambah masa aktif kartu", "Tidak bisa untuk nomor By.U"], paket:
+          [[1,13000],[3,28000],[6,40000],[8,44000],[10,49000],[15,58000],
+           [20,72000],[25,80000],[30,92000],[45,115000],[60,125000],[100,205000]]
+          .map(([gb, harga]) => ({ nama: gb + "GB All Jaringan", hari: 28, harga: harga, ket: ["• " + gb + "GB All Jaringan"] }))
+        },
+        "Cek Promo Kartu-ku": { tanpaMasa: true, syarat: ["—"], catatan: ["—"], paket: [
+          { nama: "Cek Promo Kartu-ku", harga: 0, ket: ["• Cek promo yang tersedia di nomor kamu"] }
         ]}
       },
       
@@ -324,7 +329,7 @@
       },
 
       "XL": {
-        "Flex Max": {
+        "FlexMax": {
           ketKiri: true, syarat: ["—"], catatan: [
             "Semua kuota utama: berlaku 24 jam, semua jaringan dan aplikasi, tanpa pembagian kuota malam.",
             "Untuk semua umur kartu XL prabayar.",
@@ -332,39 +337,39 @@
             "Kuota lama bisa ditumpuk kalau paket baru harganya sama atau lebih mahal. Kalau lebih murah, sisa kuota lama akan hangus."
           ],
           paket: [
-            { nama: "Flex Max 7GB",   hari: 28, harga: 36000, belumTerkonfirmasi: true, ket: ["• 7GB Kuota Utama", "• 35Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 13GB",  hari: 28, harga: 48000, belumTerkonfirmasi: true, ket: ["• 13GB Kuota Utama", "• 35Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 22GB",  hari: 28, harga: 58000, belumTerkonfirmasi: true, ket: ["• 20GB Kuota Utama", "• Kuota Lokal hingga 2GB", "• 60Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 36GB",  hari: 28, harga: 75000, belumTerkonfirmasi: true, ket: ["• 36GB Kuota Utama", "• 80Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 65GB",  hari: 28, harga: 95000, belumTerkonfirmasi: true, ket: ["• 65GB Kuota Utama", "• 100Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 100GB",  hari: 28, harga: 105000, belumTerkonfirmasi: true, ket: ["• 100GB Kuota Utama", "• 125Min Nelpon ke Semua Operator"], testi: ["flexmax100gb.jpg"] },
-            { nama: "Flex Max 150GB", hari: 28, harga: 148000, belumTerkonfirmasi: true, ket: ["• 150GB Kuota Utama", "• 150Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 400GB", hari: 28, harga: 198000, belumTerkonfirmasi: true, ket: ["• 400GB Kuota Utama", "• 200Min Nelpon ke Semua Operator"] }
+            { nama: "FlexMax 7GB",   hari: 28, harga: 36000, belumTerkonfirmasi: true, ket: ["• 7GB Kuota Utama", "• 35Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 15GB",  hari: 28, harga: 48000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 35Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 22GB",  hari: 28, harga: 58000, belumTerkonfirmasi: true, ket: ["• 20GB Kuota Utama", "• Kuota Lokal hingga 2GB", "• 60Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 36GB",  hari: 28, harga: 75000, belumTerkonfirmasi: true, ket: ["• 36GB Kuota Utama", "• 80Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 65GB",  hari: 28, harga: 95000, belumTerkonfirmasi: true, ket: ["• 65GB Kuota Utama", "• 100Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 100GB",  hari: 28, harga: 105000, belumTerkonfirmasi: true, ket: ["• 100GB Kuota Utama", "• 125Min Nelpon ke Semua Operator"], testi: ["flexmax100gb.jpg"] },
+            { nama: "FlexMax 150GB", hari: 28, harga: 148000, belumTerkonfirmasi: true, ket: ["• 150GB Kuota Utama", "• 150Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 400GB", hari: 28, harga: 198000, belumTerkonfirmasi: true, ket: ["• 400GB Kuota Utama", "• 200Min Nelpon ke Semua Operator"] }
           ]
         },
         
-        "Flex Mini": {
+        "FlexMini": {
          ketKiri: true, syarat: ["Nomor XL prabayar harus aktif dan tidak sedang dalam masa tenggang."], catatan: ["Paket tidak diperpanjang otomatis.", "Lihat bonus lainnya di "],
          paket: [
-           { nama: "Flex Mini 10GB", hari: 1, harga: 10000, belumTerkonfirmasi: true, ket: ["• 10GB Kuota Utama", "• 10Min Nelpon ke Semua Operator"] }, 
-           { nama: "Flex Mini 12GB", hari: 1, harga: 12000, belumTerkonfirmasi: true, ket: ["• 12GB Kuota Utama", "• 12Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 15GB", hari: 2, harga: 15000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 15Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 10GB", hari: 3, harga: 17000, belumTerkonfirmasi: true, ket: ["• 10GB Kuota Utama", "• 17Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 30GB", hari: 3, harga: 27000, belumTerkonfirmasi: true, ket: ["—"] },
-           { nama: "Flex Mini 10GB", hari: 5, harga: 20000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 20Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 60GB", hari: 5, harga: 40000, belumTerkonfirmasi: true, ket: ["—"] },
-           { nama: "Flex Mini 7,5GB", hari: 7, harga: 19000, belumTerkonfirmasi: true, ket: ["—"] },
-           { nama: "Flex Mini 15GB", hari: 7, harga: 26000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 26Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 22GB", hari: 7, harga: 32000, belumTerkonfirmasi: true, ket: ["• 22GB Kuota Utama", "• 32Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 33GB", hari: 7, harga: 40000, belumTerkonfirmasi: true, ket: ["• 33GB Kuota Utama", "• 40Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 80GB", hari: 7, harga: 52000, belumTerkonfirmasi: true, ket: ["• 80GB Kuota Utama", "• 50Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 11GB", hari: 10, harga: 30000, belumTerkonfirmasi: true, ket: ["• 11GB Kuota Utama", "• 30Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 125GB", hari: 10, harga: 75000, belumTerkonfirmasi: true, ket: ["—"] },
-           { nama: "Flex Mini 9GB", hari: 14, harga: 30000, belumTerkonfirmasi: true, ket: ["• 9GB Kuota Utama", "• 30Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 15GB", hari: 14, harga: 39000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 40Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 28GB", hari: 14, harga: 49000, belumTerkonfirmasi: true, ket: ["• 28GB Kuota Utama", "• 50Min Nelpon ke Semua Operator"] },
-            { nama: "Flex Max 60GB",  hari: 14, harga: 75000, belumTerkonfirmasi: true, ket: ["• 60GB Kuota Utama", "• 75Min Nelpon ke Semua Operator"] },
-           { nama: "Flex Mini 165GB", hari: 14, harga: 100000, belumTerkonfirmasi: true, ket: ["• 165GB Kuota Utama", "• 100Min Nelpon ke Semua Operator"] }
+           { nama: "FlexMini 10GB", hari: 1, harga: 9000, belumTerkonfirmasi: true, ket: ["• 10GB Kuota Utama", "• 10Min Nelpon ke Semua Operator"] }, 
+           { nama: "FlexMini 12GB", hari: 1, harga: 11000, belumTerkonfirmasi: true, ket: ["• 12GB Kuota Utama", "• 12Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 15GB", hari: 2, harga: 14000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 15Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 10GB", hari: 3, harga: 15000, belumTerkonfirmasi: true, ket: ["• 10GB Kuota Utama", "• 17Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 30GB", hari: 3, harga: 25000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "FlexMini 10GB", hari: 5, harga: 19000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 20Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 60GB", hari: 5, harga: 38000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "FlexMini 7,5GB", hari: 7, harga: 19000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "FlexMini 15GB", hari: 7, harga: 25000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 26Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 22GB", hari: 7, harga: 31000, belumTerkonfirmasi: true, ket: ["• 22GB Kuota Utama", "• 32Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 33GB", hari: 7, harga: 39000, belumTerkonfirmasi: true, ket: ["• 33GB Kuota Utama", "• 40Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 80GB", hari: 7, harga: 49000, belumTerkonfirmasi: true, ket: ["• 80GB Kuota Utama", "• 50Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 11GB", hari: 10, harga: 29000, belumTerkonfirmasi: true, ket: ["• 11GB Kuota Utama", "• 30Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 125GB", hari: 10, harga: 73000, belumTerkonfirmasi: true, ket: ["—"] },
+           { nama: "FlexMini 9GB", hari: 14, harga: 29000, belumTerkonfirmasi: true, ket: ["• 9GB Kuota Utama", "• 30Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 15GB", hari: 14, harga: 38000, belumTerkonfirmasi: true, ket: ["• 15GB Kuota Utama", "• 40Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 28GB", hari: 14, harga: 48000, belumTerkonfirmasi: true, ket: ["• 28GB Kuota Utama", "• 50Min Nelpon ke Semua Operator"] },
+            { nama: "FlexMax 60GB",  hari: 14, harga: 73000, belumTerkonfirmasi: true, ket: ["• 60GB Kuota Utama", "• 75Min Nelpon ke Semua Operator"] },
+           { nama: "FlexMini 165GB", hari: 14, harga: 98000, belumTerkonfirmasi: true, ket: ["• 165GB Kuota Utama", "• 100Min Nelpon ke Semua Operator"] }
            ]
            },
 
@@ -386,8 +391,8 @@
         "XL Hotrod": {
           syarat: ["—"], catatan: ["—"],
           paket: [
-            { nama: "Hotrod 800MB", hari: 30, harga: 9000, ket: ["• Kuota Berlaku 24 Jam di Seluruh Indonesia"] },
-            { nama: "Hotrod 3GB", hari: 30, harga: 27000, ket: ["• Kuota Berlaku 24 Jam di Seluruh Indonesia"] }
+            { nama: "Hotrod 800MB", hari: 30, harga: 8000, ket: ["• Kuota Berlaku 24 Jam di Seluruh Indonesia"] },
+            { nama: "Hotrod 3GB", hari: 30, harga: 25000, ket: ["• Kuota Berlaku 24 Jam di Seluruh Indonesia"] }
           ]
         },
 
@@ -398,12 +403,12 @@
             "Kuota utama berlaku 24 jam, semua jaringan dan aplikasi, tanpa kuota malam."
           ],
           paket: [
-            { nama: "Perdana 3GB",   hari: 30, harga: 15000,  ket: ["—"] },
-            { nama: "Perdana 8GB",   hari: 14, harga: 26000,  ket: ["—"] },
-            { nama: "Perdana 10GB",  hari: 28, harga: 34000,  ket: ["—"] },
-            { nama: "Perdana 19GB",  hari: 28, harga: 47000,  ket: ["—"] },
-            { nama: "Perdana 32GB",  hari: 28, harga: 68000,  ket: ["—"] },
-            { nama: "Perdana 80GB",  hari: 28, harga: 102000, ket: ["—"] }
+            { nama: "Perdana 3GB",   hari: 30, harga: 8000,  ket: ["—"] },
+            { nama: "Perdana 10GB",   hari: 14, harga: 21000,  ket: ["—"] },
+            { nama: "Perdana 10GB",  hari: 28, harga: 30000,  ket: ["—"] },
+            { nama: "Perdana 23GB",  hari: 28, harga: 40000,  ket: ["—"] },
+            { nama: "Perdana 40GB",  hari: 28, harga: 60000,  ket: ["—"] },
+            { nama: "Perdana 100GB",  hari: 28, harga: 90000, ket: ["—"] }
           ]
         }
       }
@@ -456,6 +461,7 @@
 
     // Tulis harga: angka kalau ada, "Tanya admin" kalau harganya null
     function teksHarga(p) {
+          if (p.harga === 0) return "Gratis";
       return (p.harga === null) ? "Tanya admin" : rupiah(p.harga);
     }
 
@@ -468,7 +474,7 @@
         "Halo, saya mau pesan paket:",
         "Operator: " + operatorDipilih,
         "Jenis: " + jenisDipilih,
-        "Paket: " + p.nama + " (" + p.hari + " hari)",
+        "Paket: " + p.nama + (p.hari ? " (" + p.hari + " hari)" : ""),
         "Harga: " + teksHarga(p)
       ];
       if (sudahSetuju) {
@@ -526,7 +532,7 @@
         return `
           <tr data-i="${i}" ${bisaDipilih ? 'class="pilih" tabindex="0"' : ""}>
             <td><b>${p.nama}</b></td>
-            <td>${p.hari} hari</td>
+            <td>${p.hari ? p.hari + " hari" : "—"}</td>
             <td class="${data.ketKiri ? 'ket-kiri' : ''}">${p.ket.join("<br>")}${p.testi ? '<div class="testi-tengah"><a href="#" class="testi">Lihat Pesan</a></div>' : ""}</td>
             <td class="harga">${teksHarga(p)}</td>
           </tr>`;
@@ -642,6 +648,11 @@
       buatTombol(wadahJenis, Object.keys(OPERATOR[op]), function (jenis) {
         jenisDipilih = jenis;
         const data = OPERATOR[op][jenis];
+          if (data.tanpaMasa) {
+          petunjuk(wadahMasa, "Tidak perlu dipilih.");
+          tampilkanDaftar(data, null);
+          return;
+        }
         const hariAda = [...new Set(data.paket.map(p => p.hari))].sort((a, b) => a - b);
 
         // Langkah 3: tombol masa aktif (otomatis dari data). Yang pertama langsung terpilih.
