@@ -343,7 +343,7 @@
           ketKiri: true, syarat: ["—"], catatan: [
             "Semua kuota utama: berlaku 24 jam, semua jaringan dan aplikasi, tanpa pembagian kuota malam.",
             "Untuk semua umur kartu XL prabayar.",
-            "Tidak menambah masa aktif kartu SIM, kecuali jika masa aktif kartu SIM and anda ng dari 28 hari.",
+            "Tidak menambah masa aktif kartu SIM, kecuali jika masa aktif kartu SIM anda kurang dari 28 hari.",
             "Kuota lama bisa ditumpuk kalau paket baru harganya sama atau lebih mahal. Kalau lebih murah, sisa kuota lama akan hangus."
           ],
           paket: [
@@ -384,7 +384,7 @@
            },
 
         "X-tra Kuota": {
-          ketKiri: true, syarat: ["Harus memiliki kuota utama yang masih aktif."], catatan: ["Pastikan and anda liki kuota utama terlebih dahulu."],
+          ketKiri: true, syarat: ["Harus memiliki kuota utama yang masih aktif."], catatan: ["Pastikan anda memiliki kuota utama terlebih dahulu."],
           paket: [
             { nama: "XL Xtra Kuota 30GB", hari: 30, harga: 14000,
               ket: ["• 15GB (Pukul 02.00-07.00 WITA)",
@@ -480,6 +480,15 @@
     function kirimKeWhatsApp(p, sudahSetuju) {
     const nomor = document.getElementById("nomor").value.replace(/\D/g, "");
 // di dalam daftar baris, tambah:  "Nomor tujuan: " + nomor
+            if (p.nama === "Cek Promo Kartu-ku") {
+        const pesan = [
+          "Halo, saya mau cek promo kartu " + operatorDipilih + " saya.",
+          "Nomor: " + nomor,
+          "Tolong info promo yang tersedia ya."
+        ].join("\n");
+        window.location.href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+        return;
+      }
       const baris = [
         "Halo, saya mau pesan paket:",
         "Operator: " + operatorDipilih,
